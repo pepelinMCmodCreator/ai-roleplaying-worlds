@@ -1,0 +1,88 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "memory-index.schema.json",
+  "title": "Índice de memoria de campaña",
+  "description": "Valida las referencias a capítulos, arcos narrativos, recuerdos individuales de NPC y hechos persistentes.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "chapters",
+    "arcs",
+    "npc_memories",
+    "facts"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "chapters": {
+      "type": "array",
+      "description": "Referencias a los resúmenes individuales de capítulos.",
+      "items": {
+        "$ref": "#/$defs/memoryEntry"
+      }
+    },
+    "arcs": {
+      "type": "array",
+      "description": "Referencias a los resúmenes de arcos narrativos.",
+      "items": {
+        "$ref": "#/$defs/memoryEntry"
+      }
+    },
+    "npc_memories": {
+      "type": "array",
+      "description": "Referencias a los archivos de memoria individual de NPC.",
+      "items": {
+        "$ref": "#/$defs/memoryEntry"
+      }
+    },
+    "facts": {
+      "type": "array",
+      "description": "Referencias a los registros de hechos persistentes.",
+      "items": {
+        "$ref": "#/$defs/memoryEntry"
+      }
+    }
+  },
+  "$defs": {
+    "memoryEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "path",
+        "description",
+        "when_to_read"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "when_to_read": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
