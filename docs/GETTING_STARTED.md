@@ -12,9 +12,10 @@
 
 1. Dentro de `worlds/<world_id>/campaigns/`, copia `_template/` y asigna un ID único.
 2. Completa `campaign.json`.
-3. Declara los sistemas opcionales en `systems/manifest.json`; usa una lista vacía si no hay mecánicas.
-4. Inicializa `state/current/` con los datos disponibles.
-5. Actualiza los índices de campañas y del mundo.
+3. Completa `campaign_guidelines.md` para establecer las preferencias narrativas particulares de la campaña. Estas preferencias prevalecen sobre el tono general del mundo cuando exista alguna diferencia.
+4. Declara los sistemas opcionales en `systems/manifest.json`; usa una lista vacía si no hay mecánicas.
+5. Inicializa `state/current/` con los datos disponibles.
+6. Actualiza los índices de campañas y del mundo.
 
 ## Durante una partida
 
