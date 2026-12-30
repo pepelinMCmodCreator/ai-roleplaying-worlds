@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "id": "event_id",
+  "title": "Título del acontecimiento",
+  "narrative_time": "",
+  "recorded_at": "",
+  "summary": "",
+  "significance": "moderate",
+  "participants": [],
+  "locations": [],
+  "consequences": [],
+  "source_refs": [],
+  "status": "confirmed"
+}

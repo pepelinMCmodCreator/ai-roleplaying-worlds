@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "memory_record.schema.json",
+  "title": "Registro de memoria",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "subject_id",
+    "memory_type",
+    "content",
+    "source_refs"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "subject_id": {
+      "type": "string"
+    },
+    "memory_type": {
+      "type": "string",
+      "enum": [
+        "fact",
+        "belief",
+        "observation",
+        "emotion",
+        "promise",
+        "interpretation"
+      ]
+    },
+    "content": {
+      "type": "string"
+    },
+    "narrative_time": {
+      "type": "string"
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "confirmed",
+        "likely",
+        "uncertain",
+        "unknown"
+      ]
+    },
+    "validity": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

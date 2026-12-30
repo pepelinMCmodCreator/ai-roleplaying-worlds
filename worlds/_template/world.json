@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "id": "world_id",
+  "name": "Nombre del mundo",
+  "description": "Descripción breve del mundo.",
+  "genre": [],
+  "tone": "",
+  "canon_policy": "La documentación de este mundo es la referencia canónica salvo correcciones explícitas.",
+  "campaigns_index": "campaigns/index.json",
+  "systems_catalog": "systems/catalog.json",
+  "status": "draft"
+}

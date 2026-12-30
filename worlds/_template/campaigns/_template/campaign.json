@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "id": "campaign_id",
+  "world_id": "world_id",
+  "name": "Nombre de la campaña",
+  "description": "Descripción breve.",
+  "status": "planning",
+  "systems_manifest": "systems/manifest.json",
+  "state_index": "state/index.json",
+  "memory_index": "memory/index.json",
+  "current_arc_id": null,
+  "created_at": "",
+  "updated_at": ""
+}

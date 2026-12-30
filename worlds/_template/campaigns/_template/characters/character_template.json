@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "id": "character_id",
+  "name": "Nombre del personaje",
+  "player_reference": "",
+  "concept": "",
+  "background": "",
+  "personality": {
+    "traits": [],
+    "values": [],
+    "motivations": []
+  },
+  "goals": [],
+  "knowledge": [],
+  "relationships": [],
+  "status": "active"
+}
