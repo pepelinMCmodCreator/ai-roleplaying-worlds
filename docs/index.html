@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Roleplaying Worlds</title>
+<style>
+body{font-family:Arial,sans-serif;background:#151b19;color:#eee;margin:0}
+header{padding:25px;background:#202c26;border-bottom:1px solid #405044}
+main{max-width:1000px;margin:auto;padding:24px}
+h1,h2{color:#b9d9a8}
+section{margin:25px 0}
+.card{background:#222d28;padding:16px;margin:10px 0;border-radius:9px;border:1px solid #405044}
+button{background:#405b46;color:white;border:0;padding:9px 14px;border-radius:5px;cursor:pointer;margin:4px}
+button:hover{background:#59785d}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#111;padding:15px;border-radius:6px}
+.muted{color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<h1>AI Roleplaying Worlds</h1>
+<p>Portal de consulta del repositorio narrativo.</p>
+</header>
+<main>
+<section>
+<h2>Mundos</h2>
+<div id="worlds">Cargando mundos...</div>
+</section>
+<section id="content"></section>
+</main>
+
+<script>
+const RAW="https://raw.githubusercontent.com/pepelinMCmodCreator/ai-roleplaying-worlds/main/";
+
+async function readJSON(path){
+ const r=await fetch(RAW+path);
+ if(!r.ok) throw new Error("No se pudo leer "+path);
+ return r.json();
+}
+
+async function readText(path){
+ const r=await fetch(RAW+path);
+ if(!r.ok) throw new Error("No se pudo leer "+path);
+ return r.text();
+}
+
+function element(tag,text,parent){
+ const e=document.createElement(tag);
+ if(text!==undefined)e.textContent=text;
+ parent.appendChild(e);
+ return e;
+}
+
+async function loadWorlds(){
+ const container=document.getElementById("worlds");
+ try{
+  const index=await readJSON("worlds/index.json");
+  container.replaceChildren();
+
+  for(const world of index.entries||[]){
+   const card=element("div",undefined,container);
+   card.className="card";
+   element("h3",world.id,card);
+   element("p",world.description||"",card);
+   const button=element("button","Abrir mundo",card);
+   button.onclick=()=>loadWorld(world);
+  }
+ }catch(e){
+  container.textContent="Error cargando mundos: "+e.message;
+ }
+}
+
+async function loadWorld(world){
+ const content=document.getElementById("content");
+ content.replaceChildren();
+
+ const base="worlds/"+world.path.split("/").slice(0,-1).join("/");
+ element("h2",world.id,content);
+
+ try{
+  const chars=await readJSON(base+"/characters/index.json");
+  element("h3","Personajes",content);
+
+  for(const character of chars.entries||[]){
+   const card=element("div",undefined,content);
+   card.className="card";
+   element("h4",character.id,card);
+   element("p",character.description||"",card);
+
+   const button=element("button","Ver ficha",card);
+   button.onclick=()=>loadCharacter(base,character,card);
+  }
+ }catch(e){
+  element("p","No se pudieron cargar los personajes: "+e.message,content);
+ }
+
+ try{
+  const lore=await readJSON(base+"/lore/index.json");
+  element("h3","Localizaciones y lore",content);
+
+  for(const location of lore.entries||[]){
+   const card=element("div",undefined,content);
+   card.className="card";
+   element("h4",location.name||location.id,card);
+   element("p",location.description||"",card);
+
+   const button=element("button","Leer documento",card);
+   button.onclick=()=>loadDocument(location.path,card);
+  }
+ }catch(e){
+  element("p","No se pudo cargar el lore: "+e.message,content);
+ }
+}
+
+async function loadCharacter(base,character,card){
+ try{
+  const data=await readJSON(base+"/characters/"+character.path);
+  const profilePath=base+"/characters/"+character.id+"/profile.md";
+  card.replaceChildren();
+  element("h3",data.name||character.id,card);
+  element("pre",JSON.stringify(data,null,2),card);
+
+  try{
+   const profile=await readText(profilePath);
+   element("h4","Perfil completo",card);
+   element("pre",profile,card);
+  }catch(e){
+   element("p","No se encontró profile.md",card);
+  }
+ }catch(e){
+  element("p","Error: "+e.message,card);
+ }
+}
+
+async function loadDocument(path,card){
+ try{
+  const content=await readText(path);
+  card.replaceChildren();
+  element("h3",path.split("/").pop(),card);
+  element("pre",content,card);
+ }catch(e){
+  element("p","Error: "+e.message,card);
+ }
+}
+
+loadWorlds();
+</script>
+</body>
+</html>
