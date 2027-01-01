@@ -1,4 +1,11 @@
+
 {
   "schema_version": "1.0",
-  "entries": []
+  "entries": [
+    {
+      "id": "masters_servants_ex",
+      "path": "Masters&ServantsEX/world.json",
+      "description": "Mundo Masters & Servants EX."
+    }
+  ]
 }
