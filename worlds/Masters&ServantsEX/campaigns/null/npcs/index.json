@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "id": "fubuki",
+      "name": "Fubuki",
+      "description": "",
+      "when_to_read": "When this character is present, mentioned, or relevant to the scene.",
+      "tags": [
+        "npc"
+      ],
+      "path": "fubuki/character.json"
+    }
+  ]
+}

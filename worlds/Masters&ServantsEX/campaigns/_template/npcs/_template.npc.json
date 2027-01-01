@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "id": "npc_id",
+  "name": "Nombre del NPC",
+  "role": "",
+  "personality": {
+    "traits": [],
+    "values": [],
+    "fears": [],
+    "temperament": ""
+  },
+  "goals": [
+    {
+      "id": "goal_id",
+      "description": "",
+      "priority": "normal",
+      "status": "active"
+    }
+  ],
+  "knowledge": [
+    {
+      "subject": "",
+      "knowledge": "",
+      "source_refs": []
+    }
+  ],
+  "relationships": [],
+  "memory_file": "../memory/npc/npc_id.md",
+  "status": "active"
+}

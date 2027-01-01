@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "id": "frostreach",
+      "path": "worlds/Masters&ServantsEX/lore/locations/frostreach/location.md",
+      "name": "Frostreach",
+      "description": "Frostreach",
+      "when_to_read": "When this location is visited, mentioned, or relevant.",
+      "tags": [
+        "location"
+      ]
+    }
+  ]
+}

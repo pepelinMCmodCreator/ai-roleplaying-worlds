@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "id": "fact_id",
+  "subject_id": "subject_id",
+  "memory_type": "fact",
+  "content": "Descripción del hecho persistente.",
+  "narrative_time": "",
+  "source_refs": [],
+  "confidence": "confirmed",
+  "validity": "current"
+}

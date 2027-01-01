@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "id": "fubuki",
+  "name": "Fubuki",
+  "role": "npc",
+  "personality": "",
+  "goals": [],
+  "knowledge": [],
+  "race": "Demihumana ",
+  "considerations": ""
+}
